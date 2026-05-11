@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech VAT Receipt</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .receipt-card {
+      background: white;
+      border-radius: 2xl;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 360px;
+      padding: 2rem;
+      border-left: 6px solid #4f46e5;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      color: #4f46e5;
+      margin: 0;
+    }
+
+    .header p {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .receipt-info {
+      border-top: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 1rem 0;
+      margin: 1rem 0;
+    }
+
+    .info-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    .info-line span:first-child {
+      color: #334155;
+    }
+
+    .info-line span:last-child {
+      font-weight: 600;
+    }
+
+    .vat {
+      background: #f0f9ff;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .vat h2 {
+      font-size: 1rem;
+      margin: 0 0 0.5rem;
+      color: #0f172a;
+    }
+
+    .vat p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt-card">
+    <div class="header">
+      <h1>FinEdge Payments</h1>
+      <p>VAT Receipt</p>
+    </div>
+    <div class="receipt-info">
+      <div class="info-line">
+        <span>Transaction ID</span>
+        <span id="transaction-id">#TXN000000</span>
+      </div>
+      <div class="info-line">
+        <span>Date</span>
+        <span id="transaction-date">Loading...</span>
+      </div>
+      <div class="info-line">
+        <span>Customer</span>
+        <span>Jane Doe</span>
+      </div>
+      <div class="info-line">
+        <span>Payment Method</span>
+        <span>Credit Card</span>
+      </div>
+      <div class="info-line">
+        <span>Amount (excl. VAT)</span>
+        <span>$200.00</span>
+      </div>
+      <div class="info-line">
+        <span>VAT (15%)</span>
+        <span>$30.00</span>
+      </div>
+      <div class="info-line">
+        <span>Total Paid</span>
+        <span>$230.00</span>
+      </div>
+    </div>
+    <div class="vat">
+      <h2>VAT Summary</h2>
+      <p>VAT Reg. No: 123456789</p>
+      <p>This receipt includes a 15% Value Added Tax as required by law.</p>
+    </div>
+    <div class="footer">
+      Thank you for choosing FinEdge. Visit us at www.finedge.com
+    </div>
+  </div>
+
+  <script>
+    function generateTransactionId() {
+      const prefix = "#TXN";
+      const randomNumber = Math.floor(100000 + Math.random() * 900000);
+      return prefix + randomNumber;
+    }
+
+    function getUserDateTime() {
+      const now = new Date();
+      return now.toLocaleString();
+    }
+
+    document.getElementById("transaction-id").textContent = generateTransactionId();
+    document.getElementById("transaction-date").textContent = getUserDateTime();
+  </script>
+</body>
+</html>
